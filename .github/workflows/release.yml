@@ -8,9 +8,9 @@ on:
     inputs:
       tag_name:
         description: 'Release tag (e.g. v1.0.0)'
-        required: false
+        required: true
         type: string
-        default: 'v1.0.0'
+        default: 'v1.0.1'
 
 permissions:
   contents: write
@@ -50,8 +50,22 @@ jobs:
 
       - name: Install Android NDK
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install "ndk;28.2.13676358" || true
+          ANDROID_SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$ANDROID_SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_SDK" -path '*/cmdline-tools/*/bin/sdkmanager' 2>/dev/null | head -n 1)"
+          fi
+          echo "Using sdkmanager at: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          for attempt in 1 2 3; do
+            if "$SDKMANAGER" --install "ndk;28.2.13676358"; then
+              break
+            fi
+            echo "NDK install attempt $attempt failed; cleaning partial install and retrying..."
+            rm -rf "$ANDROID_SDK/ndk/28.2.13676358" "$ANDROID_SDK/.temp"
+            sleep 5
+          done
+          test -d "$ANDROID_SDK/ndk/28.2.13676358"
 
       - name: Install dependencies
         run: flutter pub get
