@@ -123,3 +123,31 @@ jobs:
       - name: Deploy backend resources (amplify push)
         run: amplify push --yes
 
+      - name: Ensure Bedrock invoke permissions on authenticated role
+        run: |
+          cat <<'EOF' > /tmp/civicvoice-bedrock-policy.json
+          {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "AllowBedrockModelInvoke",
+                "Effect": "Allow",
+                "Action": [
+                  "bedrock:InvokeModel",
+                  "bedrock:InvokeModelWithResponseStream"
+                ],
+                "Resource": [
+                  "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-micro-v1:0",
+                  "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0",
+                  "arn:aws:bedrock:us-east-1::foundation-model/meta.llama3-8b-instruct-v1:0",
+                  "arn:aws:bedrock:us-east-1::foundation-model/meta.llama3-2-11b-instruct-v1:0"
+                ]
+              }
+            ]
+          }
+          EOF
+          aws iam put-role-policy \
+            --role-name amplify-civicvoice-dev-71deb-authRole \
+            --policy-name CivicVoiceBedrockInvokePolicy \
+            --policy-document file:///tmp/civicvoice-bedrock-policy.json
+
