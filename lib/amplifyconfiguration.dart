@@ -1,4 +1,4 @@
-const amplifyconfig = '''{
+﻿const amplifyconfig = '''{
     "UserAgent": "aws-amplify-cli/2.0",
     "Version": "1.0",
     "api": {
@@ -6,7 +6,7 @@ const amplifyconfig = '''{
             "awsAPIPlugin": {
                 "civicvoiceapi": {
                     "endpointType": "GraphQL",
-                    "endpoint": "https://672nmbmz2zgntmteqh7tpew4i4.appsync-api.ap-south-1.amazonaws.com/graphql",
+                    "endpoint": "https://zz32ibuywnbszlvmtpwtnmzfwu.appsync-api.ap-south-1.amazonaws.com/graphql",
                     "region": "ap-south-1",
                     "authorizationType": "AMAZON_COGNITO_USER_POOLS"
                 }
@@ -24,15 +24,15 @@ const amplifyconfig = '''{
                 "CredentialsProvider": {
                     "CognitoIdentity": {
                         "Default": {
-                            "PoolId": "ap-south-1:b2b7786b-f8e2-47b9-b246-e87480016a8d",
+                            "PoolId": "ap-south-1:159d87db-b394-4f44-b1a5-6e0343463f10",
                             "Region": "ap-south-1"
                         }
                     }
                 },
                 "CognitoUserPool": {
                     "Default": {
-                        "PoolId": "ap-south-1_jXuQiKf9L",
-                        "AppClientId": "7iebs954ls999m8n3gqbmt8f51",
+                        "PoolId": "ap-south-1_sWqyCVYUi",
+                        "AppClientId": "r4qeqdh3hjrv0vtvsu3u1367l",
                         "Region": "ap-south-1"
                     }
                 },
@@ -62,7 +62,7 @@ const amplifyconfig = '''{
                 },
                 "AppSync": {
                     "Default": {
-                        "ApiUrl": "https://672nmbmz2zgntmteqh7tpew4i4.appsync-api.ap-south-1.amazonaws.com/graphql",
+                        "ApiUrl": "https://zz32ibuywnbszlvmtpwtnmzfwu.appsync-api.ap-south-1.amazonaws.com/graphql",
                         "Region": "ap-south-1",
                         "AuthMode": "AMAZON_COGNITO_USER_POOLS",
                         "ClientDatabasePrefix": "civicvoiceapi_AMAZON_COGNITO_USER_POOLS"

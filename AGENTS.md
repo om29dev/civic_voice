@@ -1,4 +1,4 @@
-# Civic Voice (CVI) - Agent Knowledge and Hackathon Operations Guide
+﻿# Civic Voice (CVI) - Agent Knowledge and Hackathon Operations Guide
 
 ## Hackathon Context: AWS Zero to Shipped
 - **Event**: AWS Zero to Shipped Hackathon (September 18 - October 2, 2026)
@@ -12,10 +12,10 @@
 - **AWS Account ID**: `742435394268`
 - **Amplify App ID**: `d2o5i1x3ygcmoz`
 - **Hosting URL**: `https://main.d2o5i1x3ygcmoz.amplifyapp.com`
-- **Cognito User Pool ID**: `ap-south-1_jXuQiKf9L`
-- **Cognito Identity Pool ID**: `ap-south-1:b2b7786b-f8e2-47b9-b246-e87480016a8d`
+- **Cognito User Pool ID**: `ap-south-1_sWqyCVYUi`
+- **Cognito Identity Pool ID**: `ap-south-1:159d87db-b394-4f44-b1a5-6e0343463f10`
 - **Cognito Unauthenticated Role ARN**: `arn:aws:iam::742435394268:role/amplify-civicvoice-dev-71deb-unauthRole`
-- **AppSync GraphQL Endpoint**: `https://672nmbmz2zgntmteqh7tpew4i4.appsync-api.ap-south-1.amazonaws.com/graphql`
+- **AppSync GraphQL Endpoint**: `https://zz32ibuywnbszlvmtpwtnmzfwu.appsync-api.ap-south-1.amazonaws.com/graphql`
 - **S3 Document Vault Bucket**: `civicvoicestorage71deb-dev`
 
 ## Amazon Bedrock Foundation Models
